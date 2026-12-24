@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake RL: watch an AI learn to play Snake</title>
+<meta name="description" content="Train a Deep Q-Network or a Q-learning agent to play Snake, live in your browser, and watch its score climb.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Snake RL</h1>
+  <p>An AI that starts knowing nothing and learns Snake by trial and error, right here in your browser.</p>
+</header>
+<main>
+  <section class="panel game">
+    <canvas id="board" width="360" height="360" aria-label="Snake board"></canvas>
+    <div class="qvals" aria-label="What the agent expects from each move">
+      <div><span>Straight</span><div class="bar"><i id="q0"></i></div></div>
+      <div><span>Right</span><div class="bar"><i id="q1"></i></div></div>
+      <div><span>Left</span><div class="bar"><i id="q2"></i></div></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <label>Agent
+        <select id="agent"><option value="dqn">Deep Q-Network</option><option value="q">Tabular Q-learning</option><option value="human">Me (arrow keys)</option></select>
+      </label>
+      <button id="train" class="primary">Train</button>
+      <button id="watch">Watch it play</button>
+      <button id="reset">Start over</button>
+    </div>
+    <div class="row">
+      <label>Training speed <input id="speed" type="range" min="1" max="50" value="10"></label>
+      <label><input id="render" type="checkbox"> Show every move while training</label>
+    </div>
+    <dl class="stats">
+      <dt>Games played</dt><dd id="eps">0</dd>
+      <dt>Average score (last 50)</dt><dd id="avg">0</dd>
+      <dt>Best score</dt><dd id="best">0</dd>
+      <dt>Exploration rate</dt><dd id="eps-rate">100%</dd>
+      <dt>Training loss</dt><dd id="loss">-</dd>
+    </dl>
+    <canvas id="chart" width="560" height="200" aria-label="Score per game"></canvas>
+    <p class="muted small">Grey dots are single games, the orange line is the 50-game average. At first the agent moves randomly (exploration); as it learns, it explores less and relies on what it has learned.</p>
+  </section>
+</main>
+<section class="explain">
+  <h2>How it learns</h2>
+  <p>Each step the agent sees 11 facts: is there danger straight ahead, to the right or to the left; which way it is heading; and whether the food is left, right, above or below. It gets +10 for eating and −10 for dying. <b>Q-learning</b> keeps a table of how good each move is in each situation. The <b>Deep Q-Network</b> replaces the table with a neural network, trained on random batches of past experiences (experience replay) against a slowly updated copy of itself (a target network), the technique DeepMind used to learn Atari games. The bars under the board show the network's current estimate for each move.</p>
+</section>
+<footer>MIT licensed. <a href="https://github.com/f260516-hub/snake-rl">Source on GitHub</a></footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

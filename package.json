@@ -1,0 +1,9 @@
+{
+  "name": "snake-rl",
+  "version": "1.0.0",
+  "description": "Watch an AI learn Snake in your browser: tabular Q-learning and a Deep Q-Network written from scratch",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "engines": { "node": ">=20" }
+}
